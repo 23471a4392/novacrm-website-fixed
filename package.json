@@ -10,7 +10,9 @@
     "serve": "npx --yes serve -l 8000",
     "build": "echo 'Static frontend — no compile step.'",
     "lint": "node scripts/lint.mjs",
+    "verify": "npm run lint && npm run build && npm test",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathIgnorePatterns=catalogs",
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch"
   },
   "keywords": ["crm", "sales", "pipeline", "contacts", "frontend"],
@@ -23,7 +25,15 @@
   "jest": {
     "testEnvironment": "node",
     "transform": {},
-    "collectCoverageFrom": ["assets/utils/**/*.js", "assets/modules/**/*.js"],
+    "collectCoverageFrom": [
+      "assets/core/**/*.js",
+      "assets/utils/**/*.js",
+      "assets/modules/**/*.js",
+      "assets/services/**/*.js",
+      "assets/ui/**/*.js",
+      "assets/views/**/*.js",
+      "server/**/*.js"
+    ],
     "coverageDirectory": "coverage",
     "testMatch": ["**/tests/**/*.test.js"]
   },
