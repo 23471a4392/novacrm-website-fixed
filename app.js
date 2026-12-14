@@ -24,6 +24,7 @@ import { renderShellHtml } from './assets/ui/shell.js';
 import { createOverlayManager } from './assets/ui/modal.js';
 import { createToastManager, openConfirmDialog } from './assets/ui/dialogs.js';
 import { queryPaletteCommands, renderPaletteItems } from './assets/ui/commandPalette.js';
+import { createShortcutController, renderShortcutsHelpModal } from './assets/ui/shortcuts.js';
 import { renderDashboardView } from './assets/views/dashboardView.js';
 import { renderContactsView, renderContactFormModal } from './assets/views/contactsView.js';
 import { renderContactDetailDrawer } from './assets/views/contactDetail.js';
@@ -822,16 +823,23 @@ export function createNovaApp({ rootEl, doc = globalThis.document, win = globalT
       ui.draggingDealId = null;
     });
 
-    doc?.addEventListener?.('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
-        e.preventDefault();
-        openPalette();
-      } else if (e.key === 'Escape') {
+    const shortcutCtrl = createShortcutController({
+      onPalette: openPalette,
+      onCloseAll: () => {
         closePalette();
         overlayMgr?.closeAll();
         rootEl?.querySelector('#notifPanel')?.classList.remove('show');
-      }
+      },
+      onFocusSearch: () => rootEl?.querySelector('#globalSearchInput')?.focus?.(),
+      onNavigate: route => router.navigate(route),
+      onQuickCreate: () => {
+        const cur = router.getCurrent().page;
+        openEntityModal(ENTITY_CONFIG[cur] ? cur : 'contacts');
+      },
+      onHelp: () => overlayMgr?.openModal(renderShortcutsHelpModal())
     });
+
+    doc?.addEventListener?.('keydown', e => shortcutCtrl.handleKeyDown(e));
   }
 
   const unsubStore = store.subscribe(snapshot => {
