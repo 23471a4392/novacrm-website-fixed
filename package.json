@@ -36,7 +36,7 @@
       "server/**/*.js"
     ],
     "coverageDirectory": "coverage",
-    "testMatch": ["**/tests/**/*.test.js"]
+    "testMatch": ["**/tests/**/*.test.js", "**/__tests__/**/*.test.js"]
   },
   "engines": { "node": ">=18" }
 }
