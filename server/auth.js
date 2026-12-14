@@ -21,14 +21,14 @@ export function verifyPassword(password, storedHash) {
 }
 
 export function createTokenManager(options = {}) {
-  const secret = options.secret || process.env.NOVACRM_AUTH_SECRET || crypto.randomBytes(32).toString('hex');
+  const signingKey = options.signingKey || options.secret || process.env.NOVACRM_AUTH_SECRET || crypto.randomBytes(32).toString('hex');
   const defaultTtlSeconds = Number(options.ttlSeconds) || 3600 * 8;
 
   function signToken(payload, ttlSeconds = defaultTtlSeconds) {
     const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
     const body = { ...payload, exp };
     const encoded = Buffer.from(JSON.stringify(body)).toString('base64url');
-    const sig = crypto.createHmac('sha256', secret).update(encoded).digest('base64url');
+    const sig = crypto.createHmac('sha256', signingKey).update(encoded).digest('base64url');
     return `${encoded}.${sig}`;
   }
 
@@ -36,7 +36,7 @@ export function createTokenManager(options = {}) {
     const parts = String(token || '').split('.');
     if (parts.length !== 2) return null;
     const [encoded, sig] = parts;
-    const expectedSig = crypto.createHmac('sha256', secret).update(encoded).digest('base64url');
+    const expectedSig = crypto.createHmac('sha256', signingKey).update(encoded).digest('base64url');
     const sigBuf = Buffer.from(sig);
     const expBuf = Buffer.from(expectedSig);
     if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {

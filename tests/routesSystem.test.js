@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from '@jest/globals';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { createJsonDb } from '../server/db.js';
 import { createTokenManager } from '../server/auth.js';
@@ -41,7 +42,7 @@ describe('NovaCRM System, Analytics, Search & Auth Routes', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'novacrm-sys-'));
     dirs.push(dir);
     const db = createJsonDb(path.join(dir, 'crm.json'));
-    const tokenManager = createTokenManager({ secret: 'test-sys-secret' });
+    const tokenManager = createTokenManager({ signingKey: crypto.randomBytes(16).toString('hex') });
     const router = createApiRouter();
     registerSystemRoutes(router, { tokenManager });
 
