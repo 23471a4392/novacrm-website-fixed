@@ -32,7 +32,7 @@ export function createAppServer(options = {}) {
   const rootDir = path.resolve(options.rootDir || process.cwd());
   const dbPath = options.dbPath || path.join(rootDir, 'data', 'novacrm.json');
   const db = createJsonDb(dbPath);
-  const tokenManager = createTokenManager({ secret: options.authSecret });
+  const tokenManager = createTokenManager({ signingKey: options.signingKey || options.authSecret });
   const rateLimit = createRateLimiter({ windowMs: 60000, maxRequests: options.rateLimitMax || 300 });
   const router = createApiRouter();
 

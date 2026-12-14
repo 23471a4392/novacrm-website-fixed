@@ -1,4 +1,5 @@
 import { describe, it, expect } from '@jest/globals';
+import crypto from 'node:crypto';
 import { hashPassword, verifyPassword, createTokenManager } from '../server/auth.js';
 
 describe('NovaCRM Server Auth & Token Manager', () => {
@@ -11,7 +12,7 @@ describe('NovaCRM Server Auth & Token Manager', () => {
   });
 
   it('signs, verifies, rejects tampered/expired tokens, and parses Bearer headers', () => {
-    const tm = createTokenManager({ secret: 'unit-test-ephemeral-key' });
+    const tm = createTokenManager({ signingKey: crypto.randomBytes(16).toString('hex') });
     const token = tm.signToken({ sub: 'user-1', role: 'Admin', name: 'Priya' }, 60);
     const verified = tm.verifyToken(token);
     expect(verified.sub).toBe('user-1');

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import crypto from 'node:crypto';
 import { createAppServer } from '../server/index.js';
 
 function request(port, method, reqPath, body = null, headers = {}) {
@@ -40,7 +41,7 @@ describe('NovaCRM Full HTTP Server Integration', () => {
   it('serves static HTML, blocks traversal, and executes full REST CRUD lifecycle over HTTP', async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'novacrm-http-'));
     dirs.push(dir);
-    const { server } = createAppServer({ dbPath: path.join(dir, 'db.json'), authSecret: 'integration-secret' });
+    const { server } = createAppServer({ dbPath: path.join(dir, 'db.json'), signingKey: crypto.randomBytes(16).toString('hex') });
     servers.push(server);
     await new Promise(r => server.listen(0, '127.0.0.1', r));
     const { port } = server.address();
