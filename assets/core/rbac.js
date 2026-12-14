@@ -17,6 +17,8 @@ const MATRIX = {
     quotes: ['read', 'create', 'update', 'delete', 'export'],
     campaigns: ['read', 'create', 'update'],
     tickets: ['read', 'create', 'update', 'delete'],
+    notes: ['read', 'create', 'update', 'delete'],
+    activities: ['read', 'create'],
     reports: ['read', 'export'],
     audit: ['read'],
     settings: ['read']
@@ -30,6 +32,8 @@ const MATRIX = {
     quotes: ['read', 'create', 'update'],
     campaigns: ['read'],
     tickets: ['read', 'create', 'update'],
+    notes: ['read', 'create', 'update'],
+    activities: ['read', 'create'],
     reports: ['read'],
     settings: ['read']
   },
@@ -42,6 +46,8 @@ const MATRIX = {
     quotes: ['read'],
     campaigns: ['read'],
     tickets: ['read'],
+    notes: ['read'],
+    activities: ['read'],
     reports: ['read'],
     settings: ['read']
   }

@@ -14,6 +14,8 @@ import { registerProductRoutes } from './routes/products.js';
 import { registerCampaignRoutes } from './routes/campaigns.js';
 import { registerQuoteRoutes } from './routes/quotes.js';
 import { registerTicketRoutes } from './routes/tickets.js';
+import { registerNoteRoutes } from './routes/notes.js';
+import { registerActivityRoutes } from './routes/activities.js';
 import { registerSystemRoutes } from './routes/system.js';
 import { ROLES } from '../assets/core/rbac.js';
 
@@ -44,6 +46,8 @@ export function createAppServer(options = {}) {
   registerCampaignRoutes(router);
   registerQuoteRoutes(router);
   registerTicketRoutes(router);
+  registerNoteRoutes(router);
+  registerActivityRoutes(router);
   registerSystemRoutes(router, { tokenManager });
 
   const server = http.createServer(async (req, res) => {
