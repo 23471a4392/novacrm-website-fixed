@@ -4,6 +4,7 @@ import { createRouter, DEFAULT_ROUTES } from './assets/core/router.js';
 import { createSeedWorkspace } from './assets/core/seed.js';
 import { can } from './assets/core/rbac.js';
 import { load, save, migrateWorkspace } from './assets/utils/storage.js';
+import { debounce } from './assets/utils/perf.js';
 import { sanitizeRecord } from './assets/utils/security.js';
 import {
   validateContact, validateDeal, validateTask, validateAccount,
@@ -231,6 +232,7 @@ export function createNovaApp({ rootEl, doc = globalThis.document, win = globalT
 
   let overlayMgr = null;
   let toastMgr = null;
+  const debouncedRenderPage = debounce(renderPageOnly, 80);
 
   function currentRole() {
     return store.getState().settings?.role || 'Admin';
@@ -783,7 +785,7 @@ export function createNovaApp({ rootEl, doc = globalThis.document, win = globalT
       if (!target) return;
       if (target.id === 'globalSearchInput') {
         ui.search = target.value;
-        renderPageOnly();
+        debouncedRenderPage();
       } else if (target.id === 'paletteInput') {
         const list = rootEl.querySelector('#paletteList');
         if (list) list.innerHTML = renderPaletteItems(queryPaletteCommands(store.getState(), target.value), 0);
@@ -792,7 +794,7 @@ export function createNovaApp({ rootEl, doc = globalThis.document, win = globalT
         if (ui.filters[scope]) {
           ui.filters[scope][key] = target.value;
           ui.filters[scope].page = 1;
-          renderPageOnly();
+          debouncedRenderPage();
         }
       }
     });
@@ -867,6 +869,7 @@ export function createNovaApp({ rootEl, doc = globalThis.document, win = globalT
   }
 
   function destroy() {
+    debouncedRenderPage.cancel();
     unsubStore();
     unsubRoute();
     win?.removeEventListener?.('hashchange', onHashChange);
