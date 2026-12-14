@@ -16,6 +16,7 @@ import { registerQuoteRoutes } from './routes/quotes.js';
 import { registerTicketRoutes } from './routes/tickets.js';
 import { registerNoteRoutes } from './routes/notes.js';
 import { registerActivityRoutes } from './routes/activities.js';
+import { registerImportExportRoutes } from './routes/importExport.js';
 import { registerSystemRoutes } from './routes/system.js';
 import { ROLES } from '../assets/core/rbac.js';
 
@@ -48,6 +49,7 @@ export function createAppServer(options = {}) {
   registerTicketRoutes(router);
   registerNoteRoutes(router);
   registerActivityRoutes(router);
+  registerImportExportRoutes(router);
   registerSystemRoutes(router, { tokenManager });
 
   const server = http.createServer(async (req, res) => {
