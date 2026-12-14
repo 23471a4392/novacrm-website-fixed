@@ -820,3 +820,63 @@ button {
   color: var(--muted);
   background: var(--bg);
 }
+
+/* Mobile Sidebar Overlay, Reduced Motion & Print Stylesheet */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: none;
+  z-index: 9;
+}
+
+.sidebar-backdrop.show {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .sidebar.open {
+    display: block;
+    z-index: 40;
+  }
+  .notif-panel {
+    width: min(320px, 92vw);
+    right: -40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .toolbar,
+  .modal-bg,
+  .drawer-bg,
+  .palette-bg,
+  .toast,
+  .btn,
+  .skip-link {
+    display: none !important;
+  }
+  .main {
+    margin-left: 0;
+    width: 100%;
+  }
+  .card {
+    box-shadow: none;
+    border-color: #cbd5e1;
+    break-inside: avoid;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
