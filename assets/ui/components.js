@@ -1,6 +1,6 @@
 /** NovaCRM Reusable Accessible UI Component Renderers */
 import { escapeHtml } from '../utils/security.js';
-import { getInitials } from '../utils/formatters.js';
+import { formatRelativeTime, getInitials } from '../utils/formatters.js';
 
 const BADGE_CLASSES = {
   Active: 'green',
@@ -91,5 +91,29 @@ export function textareaField(id, label, value = '', { placeholder = '' } = {}) 
   return `<div class="field full">
     <label for="${escapeHtml(id)}">${escapeHtml(label)}</label>
     <textarea id="${escapeHtml(id)}" name="${escapeHtml(id)}" placeholder="${escapeHtml(placeholder)}">${escapeHtml(value)}</textarea>
+  </div>`;
+}
+
+/** Render a shared threaded notes form + timeline shared across entity detail drawers. */
+export function renderNotesSection(notes = [], entityType, entityId) {
+  const safeType = escapeHtml(entityType);
+  const safeId = escapeHtml(entityId);
+  return `<h3>Notes (${notes.length})</h3>
+  <form data-note-form="${safeType}" data-entity-id="${safeId}" style="margin-bottom:12px">
+    <div class="field"><textarea name="noteBody" placeholder="Add a call summary or next step..." required></textarea></div>
+    <button type="submit" class="btn sm primary" style="margin-top:8px">Add Note</button>
+  </form>
+  <div class="activity">
+    ${notes.map(n => `<div class="card" style="padding:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>${escapeHtml(n.author)} ${n.pinned ? '📌' : ''}</strong>
+        <div class="top-actions">
+          <button type="button" class="btn sm" data-action="togglePinNote" data-id="${escapeHtml(n.id)}" data-entity-type="${safeType}" data-entity-id="${safeId}">${n.pinned ? 'Unpin' : 'Pin'}</button>
+          <button type="button" class="btn sm danger" data-action="deleteNote" data-id="${escapeHtml(n.id)}" data-entity-type="${safeType}" data-entity-id="${safeId}">×</button>
+        </div>
+      </div>
+      <p style="margin:6px 0 4px">${escapeHtml(n.body)}</p>
+      <small style="color:var(--muted)">${escapeHtml(formatRelativeTime(n.createdAt))}</small>
+    </div>`).join('')}
   </div>`;
 }
