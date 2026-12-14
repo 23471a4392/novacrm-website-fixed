@@ -1,10 +1,10 @@
 /** NovaCRM Contact 360° Detail Drawer View */
 import { escapeHtml } from '../utils/security.js';
-import { formatCurrency, formatRelativeTime } from '../utils/formatters.js';
+import { formatCurrency } from '../utils/formatters.js';
 import { computeLeadScore } from '../modules/contacts.js';
 import { getNotesForEntity } from '../modules/notes.js';
 import { DEFAULT_TEMPLATES, renderTemplate } from '../modules/templates.js';
-import { avatarPerson, badge, tagChips } from '../ui/components.js';
+import { avatarPerson, badge, renderNotesSection, tagChips } from '../ui/components.js';
 
 export function renderContactDetailDrawer(contact, db = {}, settings = {}, selectedTemplateId = 'tpl-intro') {
   if (!contact) return '<div class="empty">Contact not found</div>';
@@ -55,22 +55,5 @@ export function renderContactDetailDrawer(contact, db = {}, settings = {}, selec
     <div><strong>Subject:</strong> ${escapeHtml(emailPreview.subject)}</div>
     <pre style="white-space:pre-wrap;font:inherit;color:var(--muted);margin:8px 0 0">${escapeHtml(emailPreview.body)}</pre>
   </div>
-  <h3>Notes (${notes.length})</h3>
-  <form data-note-form="contact" data-entity-id="${escapeHtml(contact.id)}" style="margin-bottom:12px">
-    <div class="field"><textarea name="noteBody" placeholder="Add a call summary or next step..." required></textarea></div>
-    <button type="submit" class="btn sm primary" style="margin-top:8px">Add Note</button>
-  </form>
-  <div class="activity">
-    ${notes.map(n => `<div class="card" style="padding:10px">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>${escapeHtml(n.author)} ${n.pinned ? '📌' : ''}</strong>
-        <div class="top-actions">
-          <button type="button" class="btn sm" data-action="togglePinNote" data-id="${escapeHtml(n.id)}" data-contact-id="${escapeHtml(contact.id)}">${n.pinned ? 'Unpin' : 'Pin'}</button>
-          <button type="button" class="btn sm danger" data-action="deleteNote" data-id="${escapeHtml(n.id)}" data-contact-id="${escapeHtml(contact.id)}">×</button>
-        </div>
-      </div>
-      <p style="margin:6px 0 4px">${escapeHtml(n.body)}</p>
-      <small style="color:var(--muted)">${escapeHtml(formatRelativeTime(n.createdAt))}</small>
-    </div>`).join('')}
-  </div>`;
+  ${renderNotesSection(notes, 'contact', contact.id)}`;
 }
