@@ -259,12 +259,18 @@ button {
   border-color: transparent;
 }
 
-.grid {
+.grid,
+.kpis {
   display: grid;
   gap: 18px;
 }
 
-.stats {
+.kpis {
+  margin-bottom: 18px;
+}
+
+.stats,
+.kpis {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
