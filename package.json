@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs",
     "ci": "node scripts/ci-check.mjs",
+    "coverage": "node scripts/coverage-report.mjs",
     "verify": "npm run lint && npm run build && npm test",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathIgnorePatterns=catalogs",
@@ -37,6 +38,15 @@
       "server/**/*.js"
     ],
     "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "lcov", "json-summary"],
+    "coverageThreshold": {
+      "global": {
+        "statements": 85,
+        "branches": 65,
+        "functions": 85,
+        "lines": 85
+      }
+    },
     "testMatch": ["**/tests/**/*.test.js", "**/__tests__/**/*.test.js"]
   },
   "engines": { "node": ">=18" }
