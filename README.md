@@ -1,48 +1,44 @@
-# NovaCRM — Customer Relationship Management Website
+# NovaCRM — Customer Relationship Management Platform
 
-A responsive, browser-based CRM dashboard built with HTML, CSS and vanilla JavaScript.
+A responsive, modular ES-Module CRM application built with HTML, CSS, vanilla JavaScript, and a zero-dependency Node.js REST HTTP server (`server/index.js`).
 
-## Included
+## Requirements
 
-- Dashboard KPI cards and revenue visualization
-- Contacts CRUD: create, edit, delete, search, status filtering, tags
-- Deals pipeline: Lead → Qualified → Proposal → Negotiation → Won
-- Tasks CRUD with owner, due date, priority and status
-- Activity timeline
-- Reports and sales analytics
-- Workspace settings
-- JSON export
-- LocalStorage persistence
-- Demo reset
-- Responsive desktop/tablet/mobile layout
-- Modal forms and toast notifications
-- Large synthetic catalogs (contacts, deals, tasks, products, accounts, campaigns)
-- CRM workflow rulesets
+- **Node.js `>= 18`** (native ESM, `crypto`, `http`, Jest test runner)
+- Modern evergreen browser with ES Modules and `localStorage` support
+- Optional: Docker & Docker Compose for containerized deployment (`Dockerfile`, `Dockerfile.api`, `docker-compose.yml`)
 
-## Install
+## Included Capabilities
 
-```bash
-cd novacrm-website
-npm install   # optional, for tests only
-```
+- **Executive Dashboard:** KPI stat cards, pipeline stage conversion chart, urgent tasks, closing deals, and recent activity feed
+- **Contacts & 360° Drawer:** Searchable/sortable directory, multi-filter toolbar, bulk status updates, lead scoring, duplicate clustering, email template previews, and pinned notes
+- **Kanban Sales Pipeline:** Drag-and-drop deal columns (`Lead` → `Qualified` → `Proposal` → `Negotiation` → `Won`), optional `Lost` stage view, weighted forecasting, and win/loss capture
+- **Tasks, Accounts, Products & Campaigns:** Priority task checklists with overdue alerts, B2B account health & tiering, tiered volume SKU pricing (`10+` / `50+` discounts), and marketing ROI / CPL tracking
+- **CPQ Quotes & SLA Support Tickets:** Multi-line proposal builder with discount/tax math + printable quote preview; ticket severity SLA due-date alerts + quick resolution workflow
+- **Command Palette & Shortcuts:** `Ctrl+K` / `Cmd+K` instant record jump, `/` search focus, `n` quick-create, `g+<key>` chords, and `?` shortcut help modal
+- **REST API & Offline Sync Queue:** Full REST endpoints under `/api/*` with timing-safe HMAC session tokens, 4-role RBAC enforcement, rate limiting, atomic JSON persistence, and automatic offline mutation queueing
+- **Import / Export & Audit Trail:** Formula-safe CSV exports (`sanitizeCsvCell`), dry-run CSV import validator, FNV-1a checksummed workspace JSON backup/restore, and field-level diff audit logs
 
-No runtime npm packages required.
-
-## Build
+## Setup & Installation
 
 ```bash
-npm run build
+cd NovaCRM_Website_fixed
+npm install   # Installs Jest devDependencies for running the automated test suite
 ```
 
-Static frontend — no compile step.
+No runtime npm dependencies are required for either the static frontend or the Node.js REST server.
 
-## Run
+## Running the Application
 
-### Option A — Open file
+### Option A — Full-Stack Node.js Server (Frontend + REST API)
 
-Open `index.html` in a browser.
+```bash
+npm run start:api
+```
 
-### Option B — Local server
+Open `http://127.0.0.1:8787` (serves both `index.html` and `/api/*`). Optional runtime environment settings: `PORT`, `HOST`, `NOVACRM_DATA_FILE`, `NOVACRM_AUTH_SECRET`, and `NOVACRM_CORS_ORIGIN`.
+
+### Option B — Static Frontend Only (LocalStorage Offline Mode)
 
 ```bash
 python3 -m http.server 8000
@@ -50,26 +46,34 @@ python3 -m http.server 8000
 npm start
 ```
 
-Open http://localhost:8000
+Open `http://localhost:8000`. All mutations persist automatically in Schema v2 `localStorage`.
 
-### Option C — Docker
-
-```bash
-docker build -t novacrm .
-docker run -p 8080:80 novacrm
-```
-
-## Tests
+### Option C — Docker & Docker Compose
 
 ```bash
-npm install
-npm test
+docker compose up --build
 ```
 
-## Production expansion
+Runs the static web frontend and REST API service (`Dockerfile` + `Dockerfile.api`).
 
-Connect the UI to an API/database and add authentication, RBAC, audit logs, server-side validation, email/calendar integrations, file storage, pagination, import/export, notifications, and automated backups.
+## Build & Verification
 
-## License
+```bash
+npm run lint     # Syntax & security hygiene check across JS/MJS sources
+npm run build    # Generates SHA-256 asset manifest in dist/build-manifest.json
+npm test         # Runs Jest across tests/ and __tests__/ with coverage
+npm run verify   # Full lint + build + test gate
+```
 
-Proprietary — All rights reserved. UNLICENSED.
+## Documentation Map
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [REST API & RBAC Reference](docs/API.md)
+- [Schema v2 & Synthetic Data Catalogs](docs/DATA.md)
+- [User Guide & Keyboard Shortcuts](docs/USER_GUIDE.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Feature Inventory](FEATURES.md)
+
+## Proprietary Notice
+
+Proprietary — All rights reserved. `UNLICENSED`.
