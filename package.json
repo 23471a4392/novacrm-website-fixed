@@ -13,6 +13,7 @@
     "lint": "node scripts/lint.mjs",
     "ci": "node scripts/ci-check.mjs",
     "coverage": "node scripts/coverage-report.mjs",
+    "health": "node scripts/repo-health.mjs",
     "verify": "npm run lint && npm run build && npm test",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --testPathIgnorePatterns=catalogs",
